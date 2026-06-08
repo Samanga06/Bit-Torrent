@@ -14,8 +14,20 @@ import webbrowser
 # Dynamic ID Generation for the Client
 MY_PEER_ID = f"WFT-{int(time.time()) % 1000000:06d}"
 
+def get_local_ip():
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(('8.8.8.8', 80))
+        ip = s.getsockname()[0]
+        s.close()
+        if not ip.startswith('127.'):
+            return ip
+    except Exception:
+        pass
+    return '127.0.0.1'
+
 # Global Config
-TRACKER_URL = "http://192.168.29.162:8000"
+TRACKER_URL = os.environ.get("TRACKER_URL", f"http://{get_local_ip()}:8000")
 CLIENT_PORT = 8081
 SEEDER_PORT = 6881
 
@@ -1494,14 +1506,14 @@ def main():
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     while CLIENT_PORT < 8150:
         try:
-            s.bind(('127.0.0.1', CLIENT_PORT))
+            s.bind(('0.0.0.0', CLIENT_PORT))
             s.close()
             break
         except Exception:
             CLIENT_PORT += 1
 
     server_thread = threading.Thread(
-        target=lambda: ThreadingHTTPServer(('127.0.0.1', CLIENT_PORT), ClientRequestHandler).serve_forever(),
+        target=lambda: ThreadingHTTPServer(('0.0.0.0', CLIENT_PORT), ClientRequestHandler).serve_forever(),
         daemon=True
     )
     server_thread.start()
@@ -1511,10 +1523,11 @@ def main():
     print("-" * 60)
     
     # Automatically launch client UI in standard web browser
-    try:
-        webbrowser.open(f"http://localhost:{CLIENT_PORT}")
-    except Exception:
-        pass
+    if not os.environ.get("SKIP_BROWSER"):
+        try:
+            webbrowser.open(f"http://localhost:{CLIENT_PORT}")
+        except Exception:
+            pass
         
     try:
         # Keep client main thread alive

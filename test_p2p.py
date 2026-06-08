@@ -11,6 +11,10 @@ def main():
     print("              WiFiTorrent Automated P2P Tester")
     print("=" * 60)
     
+    tracker_proc = None
+    client1_proc = None
+    client2_proc = None
+    
     # 1. Create a 5MB test file with dummy data
     file_path = os.path.abspath("test_large_file.dat")
     print(f"[*] Creating 5MB dummy test file at: {file_path}")
@@ -24,7 +28,34 @@ def main():
     print(f"[*] Original File SHA-256: {orig_hash}")
     
     info_hash = None
+    
+    # Set up headless execution environment
+    env = os.environ.copy()
+    env["SKIP_BROWSER"] = "1"
+    
     try:
+        # 1a. Start Tracker in background
+        print("[*] Starting Tracker in background...")
+        tracker_proc = subprocess.Popen(
+            [sys.executable, "tracker.py"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=env,
+            cwd=os.getcwd()
+        )
+        time.sleep(2) # Wait for Tracker to bind to 8000
+        
+        # 1b. Start Client 1 in background (will bind to port 8081)
+        print("[*] Starting Client 1 in background...")
+        client1_proc = subprocess.Popen(
+            [sys.executable, "client.py"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=env,
+            cwd=os.getcwd()
+        )
+        time.sleep(3) # Wait for Client 1 to spin up and bind to 8081
+
         # 2. Command Client 1 (port 8081) to share this file
         print("[*] Contacting Client 1 (on port 8081) to seed the file...")
         share_payload = {
@@ -48,18 +79,20 @@ def main():
         # Clean up
         if os.path.exists(file_path):
             os.remove(file_path)
+        
+        # Terminate any started processes
+        for name, proc in [("Client 1", client1_proc), ("Tracker", tracker_proc)]:
+            if proc is not None:
+                proc.terminate()
         sys.exit(1)
         
     # 3. Start Client 2 in the background. It will auto-bind to CLIENT_PORT=8082
     print("[*] Starting Client 2 in background...")
-    # Override webbrowser open so it doesn't open windows during test
-    env = os.environ.copy()
-    # We can pass an argument or env if we want, but since webbrowser is called in main, 
-    # it might open a window. That's fine for testing, or we can just run it.
     client2_proc = subprocess.Popen(
         [sys.executable, "client.py"],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
+        env=env,
         cwd=os.getcwd()
     )
     
@@ -139,11 +172,14 @@ def main():
     finally:
         # 7. Clean up processes and files
         print("[*] Cleaning up background processes...")
-        client2_proc.terminate()
-        try:
-            client2_proc.wait(timeout=2)
-        except Exception:
-            client2_proc.kill()
+        for name, proc in [("Client 2", client2_proc), ("Client 1", client1_proc), ("Tracker", tracker_proc)]:
+            if proc is not None:
+                print(f"[*] Terminating {name}...")
+                proc.terminate()
+                try:
+                    proc.wait(timeout=2)
+                except Exception:
+                    proc.kill()
             
         print("[*] Deleting test files...")
         if os.path.exists(file_path):
