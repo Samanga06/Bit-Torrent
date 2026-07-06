@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload - IITH Torrent</title>
+    <!-- Link to external styling -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="line-divider">--------------------------------------</div>
+            <h1>IITH Torrent - Upload</h1>
+            <div class="line-divider">--------------------------------------</div>
+            <nav class="nav-bar">
+                <a href="/" class="nav-link">[ Back to Index ]</a>
+            </nav>
+        </header>
+
+        <!-- Upload Form -->
+        <main>
+            <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-form">
+                <!-- Title Field -->
+                <div class="form-group">
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" name="title" required placeholder="e.g. Operating Systems Notes">
+                </div>
+
+                <!-- Description Field -->
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description" rows="4" placeholder="e.g. Lecture notes for midterm..."></textarea>
+                </div>
+
+                <!-- File Selector -->
+                <div class="form-group">
+                    <label for="torrent_file">Select File:</label>
+                    <input type="file" id="torrent_file" name="torrent_file" required>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group button-group">
+                    <button type="submit" class="submit-btn">[ Upload ]</button>
+                </div>
+            </form>
+            
+            <div class="line-divider">--------------------------------------</div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+/* CSS Design for IITH Torrent - Minimal, Clean Monospace Style */
+
+:root {
+    --bg-color: #0f141c;
+    --fg-color: #cbd5e1;
+    --heading-color: #ffffff;
+    --accent-color: #38bdf8;       /* Tech blue */
+    --hover-color: #0ea5e9;
+    --dim-text: #64748b;           /* Muted label color */
+    --border-color: #334155;
+    --form-bg: #1e293b;
+    --font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+}
+
+/* Reset and base styles */
+body {
+    background-color: var(--bg-color);
+    color: var(--fg-color);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    margin: 0;
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+}
+
+/* Header & navigation styling */
+header {
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: var(--heading-color);
+    margin: 1rem 0;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.line-divider {
+    color: var(--dim-text);
+    user-select: none;
+    margin: 1.5rem 0;
+    font-size: 1rem;
+    letter-spacing: -0.5px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.nav-bar {
+    margin: 1rem 0;
+}
+
+.nav-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    color: var(--hover-color);
+    text-decoration: underline;
+}
+
+/* Torrent list & items */
+.torrent-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.torrent-item {
+    margin-bottom: 0.5rem;
+}
+
+.torrent-title {
+    font-size: 1.3rem;
+    margin: 0 0 0.5rem 0;
+    color: var(--heading-color);
+    font-weight: normal;
+}
+
+.torrent-meta {
+    margin-bottom: 0.5rem;
+}
+
+.label {
+    color: var(--dim-text);
+    margin-right: 0.5rem;
+}
+
+.torrent-description {
+    margin-top: 0.5rem;
+}
+
+.description-text {
+    margin: 0.2rem 0 0 0;
+    color: var(--fg-color);
+    white-space: pre-wrap;
+}
+
+.no-torrents {
+    color: var(--dim-text);
+    margin: 2rem 0;
+}
+
+/* Form layout and elements */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    color: var(--dim-text);
+    font-size: 1rem;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    background-color: var(--form-bg);
+    border: 1px solid var(--border-color);
+    color: var(--fg-color);
+    font-family: var(--font-family);
+    padding: 0.75rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-color);
+}
+
+.form-group input[type="file"] {
+    font-family: var(--font-family);
+    color: var(--fg-color);
+    padding: 0.5rem 0;
+}
+
+.torrent-actions {
+    margin-top: 1rem;
+}
+
+.download-btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #0f141c;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.75rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.download-btn:hover,
+.download-btn:focus {
+    background-color: var(--hover-color);
+    border-color: rgba(56, 189, 248, 0.5);
+    transform: translateY(-1px);
+}
+
+/* Form action button */
+.submit-btn {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    font-family: var(--font-family);
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: color 0.2s;
+}
+
+.submit-btn:hover {
+    color: var(--hover-color);
+    text-decoration: underline;
+}
+
+.button-group {
+    margin-top: 1rem;
+}

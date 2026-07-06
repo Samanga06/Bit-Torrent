@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IITH Torrent</title>
+    <!-- Link to external styling -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="line-divider">--------------------------------------</div>
+            <h1>IITH Torrent</h1>
+            <div class="line-divider">--------------------------------------</div>
+            <nav class="nav-bar">
+                <a href="/upload" class="nav-link">[ Upload New Torrent ]</a>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main>
+            {% if torrents %}
+                <div class="torrent-list">
+                    {% for torrent in torrents %}
+                        <article class="torrent-item">
+                            <h2 class="torrent-title">{{ torrent.title }}</h2>
+                            
+                            <div class="torrent-meta">
+                                <span class="label">Size:</span> {{ torrent.size | format_size }}
+                            </div>
+                            
+                            {% if torrent.description %}
+                                <div class="torrent-description">
+                                    <span class="label">Description:</span>
+                                    <p class="description-text">{{ torrent.description }}</p>
+                                </div>
+
+                            {% endif %}
+                            <div class="torrent-actions">
+                                <a href="/download/{{ torrent.id }}" class="download-btn">
+                                    Download
+                                </a>
+                            </div>
+                            
+                            <div class="line-divider">--------------------------------------</div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-torrents-container">
+                    <p class="no-torrents">No torrents uploaded yet.</p>
+                    <div class="line-divider">--------------------------------------</div>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>
