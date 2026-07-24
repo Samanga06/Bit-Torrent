@@ -7,11 +7,7 @@ from fastapi import FastAPI, Request, Response, Query
 app = FastAPI()
 DB_FILE = "tracker.db"
 
-# ---------------------------------------------------------
-# PERSISTENT OFFLINE STORAGE SCHEMA
-# ---------------------------------------------------------
 def init_database():
-    """Initializes the offline SQLite database scheme exactly to your specifications."""
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     cursor.execute("""
@@ -28,11 +24,8 @@ def init_database():
 
 init_database()
 
-# ---------------------------------------------------------
-# AUTOMATIC PEER LIFE-CYCLE PURGE TASK
-# ---------------------------------------------------------
 async def periodic_stale_peer_purger():
-    """Removes inactive peers that haven't phoned home within 35 minutes."""
+   
     while True:
         await asyncio.sleep(30) # Run evaluation check every 30 seconds
         expiration_horizon = int(time.time()) - 2100 # 35 minutes age limit
@@ -61,10 +54,6 @@ async def announce(
     compact: int = Query(0),
     event: str = Query(None)
 ):
-    """
-    Processes incoming standard P2P announcements.
-    Stores peer context, removes stopped items, and sends back current swarm pools.
-    """
     client_ip = request.client.host
     client_port = port
     timestamp_now = int(time.time())
